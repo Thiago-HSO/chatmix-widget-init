@@ -4,6 +4,8 @@
  */
 
 const VMIX_ORIGIN = 'https://vmix.chatmix.com.br'
+// Servido via CDN (jsDelivr) o src não aponta pro servidor Chatmix; usa este no lugar
+const CDN_FALLBACK_ORIGIN = 'https://srv2.chatmix.com.br'
 
 function resolveApiOrigin (widgetOrigin) {
   if (/^https?:\/\/localhost(:\d+)?$/i.test(widgetOrigin)) {
@@ -65,7 +67,8 @@ function init (apiKey) {
 
   async function handleLoadWidget () {
     const script = document.querySelector('script[src*="_widgets/init.js"]')
-    const widgetOrigin = script.src.split('/_widgets/init.js')[0]
+    const scriptOrigin = script.src.split('/_widgets/init.js')[0]
+    const widgetOrigin = /^https?:\/\/cdn\.jsdelivr\.net\//i.test(scriptOrigin) ? CDN_FALLBACK_ORIGIN : scriptOrigin
     const apiOrigin = resolveApiOrigin(widgetOrigin)
 
     const page = `${window.location.origin}${window.location.pathname}`
