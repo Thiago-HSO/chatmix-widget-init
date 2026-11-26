@@ -119,12 +119,13 @@ function init (apiKey) {
     })
   }
 
-  const script = document.createElement('script')
+  //const script = document.createElement('script')
   //script.src = '//cdn.jsdelivr.net/npm/@fingerprintjs/fingerprintjs@3/dist/fp.min.js'
   //script.src = 'https://unpkg.com/@fingerprintjs/fingerprintjs@3/dist/fp.min.js'
-  script.async = 'async'
-  script.addEventListener('load', handleLoadWidget)
-  document.body.appendChild(script)
+  //script.async = 'async'
+  //script.addEventListener('load', handleLoadWidget)
+  //document.body.appendChild(script)
+  handleLoadWidget()
 }
 
 window.init = init
