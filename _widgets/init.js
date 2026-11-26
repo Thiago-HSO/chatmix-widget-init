@@ -4,8 +4,6 @@
  */
 
 const VMIX_ORIGIN = 'https://vmix.chatmix.com.br'
-// Servido via CDN (jsDelivr) o src não aponta pro servidor Chatmix; usa este no lugar
-const CDN_FALLBACK_ORIGIN = 'https://srv2.chatmix.com.br'
 
 function resolveApiOrigin (widgetOrigin) {
   if (/^https?:\/\/localhost(:\d+)?$/i.test(widgetOrigin)) {
@@ -66,12 +64,11 @@ function init (apiKey) {
   }
 
   async function handleLoadWidget () {
-    //const script = document.querySelector('script[src*="_widgets/init.js"]')
-    //const scriptOrigin = script.src.split('/_widgets/init.js')[0]
-    //const widgetOrigin = /^https?:\/\/cdn\.jsdelivr\.net\//i.test(scriptOrigin) ? CDN_FALLBACK_ORIGIN : scriptOrigin
+   //const script = document.querySelector('script[src*="_widgets/init.js"]')
+    //const widgetOrigin = script.src.split('/_widgets/init.js')[0]
     //const apiOrigin = resolveApiOrigin(widgetOrigin)
-    const widgetOrigin = 'https://srv2.chatmix.com.br'
-    const apiOrigin = widgetOrigin
+	const widgetOrigin = 'https://srv2.chatmix.com.br'
+	const apiOrigin = widgetOrigin
 
     const page = `${window.location.origin}${window.location.pathname}`
 
@@ -123,8 +120,8 @@ function init (apiKey) {
   }
 
   const script = document.createElement('script')
-  //.src = '//cdn.jsdelivr.net/npm/@fingerprintjs/fingerprintjs@3/dist/fp.min.js'
-  script.src = 'https://unpkg.com/@fingerprintjs/fingerprintjs@3/dist/fp.min.js'
+  //script.src = '//cdn.jsdelivr.net/npm/@fingerprintjs/fingerprintjs@3/dist/fp.min.js'
+  //script.src = 'https://unpkg.com/@fingerprintjs/fingerprintjs@3/dist/fp.min.js'
   script.async = 'async'
   script.addEventListener('load', handleLoadWidget)
   document.body.appendChild(script)
