@@ -66,10 +66,12 @@ function init (apiKey) {
   }
 
   async function handleLoadWidget () {
-    const script = document.querySelector('script[src*="_widgets/init.js"]')
-    const scriptOrigin = script.src.split('/_widgets/init.js')[0]
-    const widgetOrigin = /^https?:\/\/cdn\.jsdelivr\.net\//i.test(scriptOrigin) ? CDN_FALLBACK_ORIGIN : scriptOrigin
-    const apiOrigin = resolveApiOrigin(widgetOrigin)
+    //const script = document.querySelector('script[src*="_widgets/init.js"]')
+    //const scriptOrigin = script.src.split('/_widgets/init.js')[0]
+    //const widgetOrigin = /^https?:\/\/cdn\.jsdelivr\.net\//i.test(scriptOrigin) ? CDN_FALLBACK_ORIGIN : scriptOrigin
+    //const apiOrigin = resolveApiOrigin(widgetOrigin)
+    const widgetOrigin = 'https://srv2.chatmix.com.br'
+    const apiOrigin = widgetOrigin
 
     const page = `${window.location.origin}${window.location.pathname}`
 
